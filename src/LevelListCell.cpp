@@ -2,8 +2,6 @@
 #include "Manager.hpp"
 #include "Utils.hpp"
 
-#define PREFERRED_HOOK_PRIO (-3999)
-
 using namespace geode::prelude;
 
 class $modify(MyLevelListCell, LevelListCell) {
@@ -12,9 +10,9 @@ class $modify(MyLevelListCell, LevelListCell) {
 	};
 	static void onModify(auto & self) {
 		#ifndef GEODE_IS_WINDOWS
-		(void) self.setHookPriority("LevelListCell::draw", PREFERRED_HOOK_PRIO);
+		(void) self.setHookPriority("LevelListCell::draw", -3999);
 		#endif
-		(void) self.setHookPriority("LevelListCell::loadFromList", PREFERRED_HOOK_PRIO);
+		(void) self.setHookPriority("LevelListCell::loadFromList", -3999);
 	}
 	void applyBlendingText() {
 		if (!Utils::modEnabled() || !Utils::getBool("applyToLists") || !Utils::getBool("blendingText") || !m_levelList || !m_mainLayer || m_fields->blendingApplied) return;

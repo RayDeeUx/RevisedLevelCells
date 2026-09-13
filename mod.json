@@ -1,5 +1,5 @@
 {
-	"geode": "5.0.0-beta.2",
+	"geode": "5.10.1",
 	"gd": {
 		"win": "2.2081",
 		"mac": "2.2081",
@@ -8,10 +8,10 @@
 	},
 	"id": "raydeeux.revisedlevelcells",
 	"name": "RevisedLevelCells",
-	"version": "v1.3.3",
+	"version": "v1.3.4",
 	"developer": "RayDeeUx",
 	"description": "Revise level cells just a smidge.",
-	"repository": "https://github.com/RayDeeUx/RevisedLevelCells",
+	"repository": "https://codeberg.org/RayDeeUx/RevisedLevelCells",
 	"settings": {
 		"enabled": {
 			"name": "Enabled",

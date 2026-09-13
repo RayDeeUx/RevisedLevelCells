@@ -3,7 +3,6 @@
 #include "Manager.hpp"
 #include "Utils.hpp"
 
-#define PREFERRED_HOOK_PRIO (-3999)
 #define LEVEL_PLACEMENT_OFFSET 20.f
 
 using namespace geode::prelude;
@@ -13,11 +12,11 @@ class $modify(MyLevelCell, LevelCell) {
 		bool blendingApplied = false;
 	};
 	static void onModify(auto & self) {
-		(void) self.setHookPriority("LevelCell::draw", PREFERRED_HOOK_PRIO);
-		(void) self.setHookPriority("LevelCell::onClick", PREFERRED_HOOK_PRIO);
-		(void) self.setHookPriority("LevelCell::loadFromLevel", PREFERRED_HOOK_PRIO);
-		(void) self.setHookPriority("LevelCell::loadLocalLevelCell", PREFERRED_HOOK_PRIO);
-		(void) self.setHookPriority("LevelCell::loadCustomLevelCell", PREFERRED_HOOK_PRIO);
+		(void) self.setHookPriority("LevelCell::draw", -3999);
+		(void) self.setHookPriority("LevelCell::onClick", -3999);
+		(void) self.setHookPriority("LevelCell::loadFromLevel", -3999);
+		(void) self.setHookPriority("LevelCell::loadLocalLevelCell", -3999);
+		(void) self.setHookPriority("LevelCell::loadCustomLevelCell", -3999);
 	}
 	static double getInfoButtonScale() {
 		#ifdef GEODE_IS_MOBILE

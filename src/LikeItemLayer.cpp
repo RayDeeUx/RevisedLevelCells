@@ -2,8 +2,6 @@
 #include "Manager.hpp"
 #include "Utils.hpp"
 
-#define PREFERRED_HOOK_PRIO (-3999)
-
 using namespace geode::prelude;
 
 class $modify(MyLikeItemLayer, LikeItemLayer) {
@@ -12,7 +10,7 @@ class $modify(MyLikeItemLayer, LikeItemLayer) {
 		bool isList = false;
 	};
 	static void onModify(auto & self) {
-		(void) self.setHookPriority("LikeItemLayer::init", PREFERRED_HOOK_PRIO);
+		(void) self.setHookPriority("LikeItemLayer::init", -3999);
 	}
 	void onIgnoreUser(CCObject*) {
 		MyLikeItemLayer::handleAction();

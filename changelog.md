@@ -1,4 +1,6 @@
 # RevisedLevelCells Changelog
+## v1.3.4
+- Minor refactors.
 ## v1.3.3
 - Port to GD 2.2081.
 ## v1.3.2
