@@ -33,7 +33,7 @@ namespace Utils {
 
 	void writeToFile(const std::string_view fileName, int accountID, const std::string_view username) {
 		std::ofstream output;
-		output.open((Mod::get()->getConfigDir() / fileName), std::ios_base::app);
+		output.open((Mod::get()->getConfigDir() / fileName).toStdPath().unwrapOr(std::filesystem::path{}), std::ios_base::app);
 		output << std::endl << fmt::format("{} # [RLC] Username: {} [RLC] #", accountID, username);
 		output.close();
 	}
@@ -105,10 +105,11 @@ namespace Utils {
 		manager->ignoredUsers.clear();
 		manager->favoriteUsers.clear();
 		auto configDir = Mod::get()->getConfigDir();
-		auto pathDislikedWords = (configDir / "dislikedWords.txt");
-		auto pathIgnoredUsers = (configDir / "ignoredUsers.txt");
-		auto pathFavoriteUsers = (configDir / "favoriteUsers.txt");
-		if (!std::filesystem::exists(pathDislikedWords)) {
+		auto pathDislikedWords = (configDir / "dislikedWords.txt").toStdPath().unwrapOr(std::filesystem::path{});
+		auto pathIgnoredUsers = (configDir / "ignoredUsers.txt").toStdPath().unwrapOr(std::filesystem::path{});
+		auto pathFavoriteUsers = (configDir / "favoriteUsers.txt").toStdPath().unwrapOr(std::filesystem::path{});
+		std::error_code ea,eb,ec,ed,ef,eg,eh,ei,ej,ek,el,em,en,eo,ep,eq,er,es,et,eu,ev,ew,ex,ey,ez;
+		if (!std::filesystem::exists(pathDislikedWords, ea)) {
 			std::string content = R"(# hello there
 # this is the text file where you add phrases or words from level names you don't want to see while browsing levels
 # separate phrases/words by new lines like you see in this file
@@ -119,7 +120,7 @@ namespace Utils {
 # all matches will be case insensitive and will ignore your own levels; keep that in mind! :)
 # have fun!
 # --raydeeux)";
-			(void) utils::file::writeString(pathDislikedWords, content);
+			(void) utils::file::writeString(asp::fs::Path::fromStdPath(pathDislikedWords), content);
 		} else {
 			std::ifstream dislikedWordsFile(pathDislikedWords);
 			std::string dislikedString;
@@ -128,7 +129,7 @@ namespace Utils {
 				manager->dislikedWords.push_back(utils::string::toLower(dislikedString));
 			}
 		}
-		if (!std::filesystem::exists(pathIgnoredUsers)) {
+		if (!std::filesystem::exists(pathIgnoredUsers, eb)) {
 			std::string content = R"(# hello there
 # this is the text file where you add user IDs of those whose levels/level lists you'd like to ignore
 # separate user IDs by new lines like you see in this file
@@ -139,7 +140,7 @@ namespace Utils {
 # any crashes or bugs caused by improperly editing this file will be ignored
 # have fun!
 # --raydeeux)";
-			(void) utils::file::writeString(pathIgnoredUsers, content);
+			(void) utils::file::writeString(asp::fs::Path::fromStdPath(pathIgnoredUsers), content);
 		} else {
 			std::ifstream ignoredUsersFile(pathIgnoredUsers);
 			std::string ignoredUserString;
@@ -152,7 +153,7 @@ namespace Utils {
 					manager->ignoredUsers.push_back(ignoredUserID);
 			}
 		}
-		if (!std::filesystem::exists(pathFavoriteUsers)) {
+		if (!std::filesystem::exists(pathFavoriteUsers, ec)) {
 			std::string content = R"(# hello there
 # this is the text file where you add user IDs of those whose levels/level lists you'd like to highlight
 # separate user IDs by new lines like you see in this file
@@ -163,7 +164,7 @@ namespace Utils {
 # any crashes or bugs caused by improperly editing this file will be ignored
 # have fun!
 # --raydeeux)";
-			(void) utils::file::writeString(pathFavoriteUsers, content);
+			(void) utils::file::writeString(asp::fs::Path::fromStdPath(pathFavoriteUsers), content);
 		} else {
 			std::ifstream favoriteUsersFile(pathFavoriteUsers);
 			std::string favoriteUserString;

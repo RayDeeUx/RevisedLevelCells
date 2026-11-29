@@ -1,4 +1,6 @@
 # RevisedLevelCells Changelog
+## v1.3.5
+- 2.2091 as a game update was a net negative.
 ## v1.3.4
 - Minor refactors.
 ## v1.3.3

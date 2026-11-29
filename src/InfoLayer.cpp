@@ -5,9 +5,9 @@
 using namespace geode::prelude;
 
 class $modify(MyInfoLayer, InfoLayer) {
-	bool init(GJGameLevel* level, GJUserScore* profile, GJLevelList* list) {
-		if (!InfoLayer::init(level, profile, list)) return false;
-		if (profile || !Utils::modEnabled() || (!Utils::getBool("applyToLists") && list) || !m_mainLayer || !m_buttonMenu || (!Utils::getBool("favoriteUsers") && !Utils::getBool("ignorePeople"))) return true;
+	bool init(GJGameLevel* level, GJUserScore* profile, GJLevelList* list, GJEditorSoundConfig* config) {
+		if (!InfoLayer::init(level, profile, list, config)) return false;
+		if (config || profile || !Utils::modEnabled() || (!Utils::getBool("applyToLists") && list) || !m_mainLayer || !m_buttonMenu || (!Utils::getBool("favoriteUsers") && !Utils::getBool("ignorePeople"))) return true;
 		CCNode* infoButton = m_buttonMenu->getChildByID("info-button");
 		CCNode* creatorButton = m_buttonMenu->getChildByID("creator-button");
 		const bool dontAddFavoriteButton = Utils::getBool("dontAddFavoriteButton");

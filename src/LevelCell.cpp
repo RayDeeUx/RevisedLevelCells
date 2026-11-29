@@ -329,7 +329,7 @@ class $modify(MyLevelListLayer, LevelListLayer) {
 	}
 	static void descButtonRemovePlacement(const LevelCell* levelCell) {
 		if (!Utils::modEnabled() || !levelCell->m_mainMenu || !levelCell->m_mainLayer || levelCell->m_level->m_listPosition == 0) return;
-		CCNode* placementLabel = levelCell->m_mainLayer->getChildByID("level-place");
+		CCNode* placementLabel = levelCell->m_mainLayer->getChildByID("level-index");
 		if (!Utils::getBool("removePlacement") || !placementLabel || placementLabel->getUserObject("already-moved-please-stop"_spr)) return;
 		if (CCNode* descButton = levelCell->m_mainMenu->getChildByID("level-desc-button"_spr); descButton && MyLevelListLayer::getInfoButtonLocation() == "Top Left of Level Cell") descButton->setPositionY(descButton->getPositionY() - 40.f);
 		// consent to reuse code found here: https://discord.com/channels/911701438269386882/911702535373475870/1333235345365532784

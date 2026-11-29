@@ -3,6 +3,8 @@
 // Manager.hpp structure by acaruso
 // reused with explicit permission and strong encouragement
 
+#include <asp/fs/std.hpp>
+
 using namespace geode::prelude;
 
 class Manager {
